@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Выберите город</h1>
+  {% if cities %}
+    <ul class="city-list">
+      {% for city in cities %}
+        <li>
+          <a href="/weather/{{ city.slug }}">{{ city.name_ru }}</a>
+          <span class="muted">{{ city.country }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Города не найдены. Запустите seed: <code>init_db()</code>.</p>
+  {% endif %}
+{% endblock %}

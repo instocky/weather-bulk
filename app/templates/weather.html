@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="/">← к списку городов</a></p>
+
+  <h1>Погода в {{ city.name_ru }}</h1>
+  <p class="muted">{{ city.country }} · {{ city.tz }}</p>
+
+  <section class="current">
+    <div class="temp">{{ "%.1f"|format(report.current.temperature_2m) }} °C</div>
+    <div class="condition">{{ weather_label_ru(report.current.weather_code) }}</div>
+    <div class="meta">
+      Ветер: {{ "%.1f"|format(report.current.wind_speed_10m) }} км/ч ·
+      Обновлено: {{ report.current.time.strftime("%H:%M") }}
+    </div>
+  </section>
+
+  <section>
+    <h2>Почасовой прогноз (24 ч)</h2>
+    <table class="hourly">
+      <thead>
+        <tr><th>Время</th><th>°C</th><th>Условия</th></tr>
+      </thead>
+      <tbody>
+        {% for h in report.hourly_24h %}
+          <tr>
+            <td>{{ h.time.strftime("%H:%M") }}</td>
+            <td>{{ "%.1f"|format(h.temperature_2m) }}</td>
+            <td>{{ weather_label_ru(h.weather_code) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Прогноз на 5 дней</h2>
+    <table class="daily">
+      <thead>
+        <tr><th>Дата</th><th>Мин °C</th><th>Макс °C</th><th>Условия</th></tr>
+      </thead>
+      <tbody>
+        {% for d in report.daily_5d %}
+          <tr>
+            <td>{{ d.date.strftime("%a %d.%m") }}</td>
+            <td>{{ "%.1f"|format(d.temperature_2m_min) }}</td>
+            <td>{{ "%.1f"|format(d.temperature_2m_max) }}</td>
+            <td>{{ weather_label_ru(d.weather_code) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

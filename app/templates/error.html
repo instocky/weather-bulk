@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ heading or "Ошибка" }}</h1>
+  <p>{{ message or "Что-то пошло не так." }}</p>
+  {% if status_code %}
+    <p class="muted">HTTP {{ status_code }}</p>
+  {% endif %}
+  <p><a href="/">← на главную</a></p>
+{% endblock %}

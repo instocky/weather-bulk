@@ -1,4 +1,4 @@
-# web-bulk
+# weather-bulk
 
 Погодное веб-приложение: текущая погода + прогноз 5 дней по списку городов.
 Данные — [Open-Meteo](https://open-meteo.com/) (бесплатно, без ключа).
@@ -57,12 +57,12 @@ uv run pytest tests/unit # только unit
 Все настройки через env-переменные с префиксом `WEB_BULK_` (см. `.env.example`).
 Основные:
 
-| Var | Default | Description |
-|---|---|---|
-| `WEB_BULK_DATABASE_URL` | `sqlite+aiosqlite:///./web_bulk.db` | DB DSN |
-| `WEB_BULK_REQUEST_TIMEOUT_SEC` | `10.0` | httpx read timeout |
-| `WEB_BULK_MAX_RETRIES` | `3` | tenacity attempts (budget 30s total) |
-| `WEB_BULK_DEBUG` | `false` | SQL echo + debug logging |
+| Var                            | Default                             | Description                          |
+| ------------------------------ | ----------------------------------- | ------------------------------------ |
+| `WEB_BULK_DATABASE_URL`        | `sqlite+aiosqlite:///./web_bulk.db` | DB DSN                               |
+| `WEB_BULK_REQUEST_TIMEOUT_SEC` | `10.0`                              | httpx read timeout                   |
+| `WEB_BULK_MAX_RETRIES`         | `3`                                 | tenacity attempts (budget 30s total) |
+| `WEB_BULK_DEBUG`               | `false`                             | SQL echo + debug logging             |
 
 ## Добавление города
 
